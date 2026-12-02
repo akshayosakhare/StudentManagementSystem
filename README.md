@@ -1,4 +1,4 @@
-# [Project Name, e.g., Enterprise Inventory System (J2EE MVC)]
+# [Project Name, Student Management System (J2EE MVC)]
 
 A full-stack web application built using pure J2EE (Servlets, JSP, JDBC) following the strict MVC (Model-View-Controller) design pattern. 
 
