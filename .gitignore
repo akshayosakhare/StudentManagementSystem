@@ -1,0 +1,58 @@
+# ==========================================
+# 1. SENSITIVE DATA & CREDENTIALS (CRITICAL)
+# ==========================================
+# Environment & Configuration files with DB passwords or API keys
+.env
+.env.*
+*.env
+db.properties
+config.properties
+application.properties
+application-local.properties
+secrets.properties
+credentials.json
+
+# Security Certificates & Keys
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.crt
+
+# Local Database Dumps or SQLite files
+*.sql.bak
+*.dump
+*.sqlite
+*.db
+
+# ==========================================
+# 2. JAVA & BUILD OUTPUTS
+# ==========================================
+*.class
+*.jar
+*.war
+*.ear
+target/
+build/
+bin/
+out/
+
+# ==========================================
+# 3. ECLIPSE IDE & SERVER FILES
+# ==========================================
+.metadata/
+.settings/
+.classpath
+.project
+*.launch
+Servers/
+tmp/
+*.log
+
+# ==========================================
+# 4. OS & SYSTEM FILES
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
