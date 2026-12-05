@@ -1,0 +1,123 @@
+package com.sms.dao.impl;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.sms.dao.StudentDAO;
+import com.sms.model.Student;
+import com.sms.util.DBUtil;
+
+public class StudentDAOImpl implements StudentDAO {
+
+	@Override
+	public boolean insertStudent(Student student) {
+		// TODO Auto-generated method stub
+		
+		String sql = "INSERT INTO students "+
+						"(rollnumber,name,email,course,age) "+
+						"VALUES(?,?,?,?,?)";
+		
+		try(
+				
+				
+				Connection con = DBUtil.getConnection();
+				
+				PreparedStatement ps = con.prepareStatement(sql);
+				
+				) {
+					
+			
+					ps.setString(1, student.getRollNumber());
+					
+					ps.setString(2, student.getName());
+					
+					ps.setString(3, student.getEmail());
+					
+					ps.setString(4, student.getCourse());
+					
+					ps.setInt(5, student.getAge());
+					
+					
+					int rows = ps.executeUpdate();
+					
+					return rows > 0;
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return false;
+	}
+	
+	
+	
+	
+
+	@Override
+	public List<Student> getAllStudents() {
+		// TODO Auto-generated method stub
+		
+		
+		List<Student> students = new ArrayList<>();
+		
+		
+		String sql = "SELECT * FROM students";
+		
+		
+		try(
+				Connection con = DBUtil.getConnection();
+				
+				PreparedStatement ps = con.prepareStatement(sql);
+				
+				ResultSet rs = ps.executeQuery();
+				
+				) {
+					
+			
+					while(rs.next()) {
+						Student student = new Student();
+						
+						student.setId(rs.getInt("id"));
+						
+						student.setRollNumber(rs.getString("roll_number"));
+						
+						student.setName(rs.getString("name"));
+						
+						student.setEmail(rs.getString("email"));
+						
+						student.setCourse(rs.getString("course"));
+						
+						student.setAge(rs.getInt("age"));
+						
+						
+						students.add(student);
+					}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return students;
+	}
+
+	@Override
+	public Student getStudentById(int id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public boolean updateStudent(Student student) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public boolean deleteStudent(int id) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+	
+
+}
