@@ -93,6 +93,16 @@ public class Student {
 	
 	
 	
+	@Override
+	public String toString() {
+		return "Student [id = " + id
+				+ ", rollNumber = " + rollNumber
+				+ ", name = " + name
+				+ ", email = "+ email
+				+ ", course = "+ course
+				+ ", age = "+ age + "]";
+	}
+	
 	
 
 }

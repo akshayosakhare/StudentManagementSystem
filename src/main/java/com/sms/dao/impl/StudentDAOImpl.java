@@ -17,7 +17,7 @@ public class StudentDAOImpl implements StudentDAO {
 		// TODO Auto-generated method stub
 		
 		String sql = "INSERT INTO students "+
-						"(rollnumber,name,email,course,age) "+
+						"(roll_number,name,email,course,age) "+
 						"VALUES(?,?,?,?,?)";
 		
 		try(
@@ -50,6 +50,10 @@ public class StudentDAOImpl implements StudentDAO {
 		
 		return false;
 	}
+	
+	
+	
+	
 	
 	
 	
@@ -100,22 +104,143 @@ public class StudentDAOImpl implements StudentDAO {
 		
 		return students;
 	}
+	
+	
+	
+	
+	
+	
+	
+	
 
 	@Override
 	public Student getStudentById(int id) {
 		// TODO Auto-generated method stub
+		
+		
+		String sql = "SELECT * FROM students WHERE id = ?";
+		
+		try (
+				Connection con = DBUtil.getConnection();
+				PreparedStatement ps = con.prepareStatement(sql);
+				){
+			
+				
+				ps.setInt(1, id);
+				
+				try(ResultSet rs = ps.executeQuery()) {
+					
+					
+					
+					
+					if(rs.next()) {
+						Student student = new Student();
+						
+						student.setId(rs.getInt("id"));
+						
+						student.setRollNumber(rs.getString("roll_number"));
+						
+						student.setName(rs.getString("name"));
+						
+						student.setEmail(rs.getString("email"));
+						
+						student.setCourse(rs.getString("course"));
+						
+						student.setAge(rs.getInt("age"));
+						
+						return student;
+					}
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+				
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
 		return null;
 	}
+	
+	
+	
+	
+	
+	
+	
 
 	@Override
 	public boolean updateStudent(Student student) {
 		// TODO Auto-generated method stub
+		
+		String sql =
+				"UPDATE students "+
+						"SET roll_number = ?, "+
+						"name = ?, "+
+						"email = ?, "+
+						"course = ?, "+
+						"age = ?"+
+						"WHERE id = ?";
+		
+		try (
+				Connection con = DBUtil.getConnection();
+				PreparedStatement ps = con.prepareStatement(sql)) {
+			
+			
+					ps.setString(1, student.getRollNumber());
+					
+					ps.setString(2, student.getName());
+					
+					ps.setString(3, student.getEmail());
+					
+					ps.setString(4, student.getCourse());
+					
+					ps.setInt(5, student.getAge());
+					
+					ps.setInt(6, student.getId());
+					
+					int rows = ps.executeUpdate();
+					
+					return rows > 0;
+					
+					
+					
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		
 		return false;
 	}
 
+	
+	
+	
+	
 	@Override
 	public boolean deleteStudent(int id) {
 		// TODO Auto-generated method stub
+		
+		String sql = "DELETE FROM students WHERE id = ?";
+		
+		try(
+				
+				Connection con = DBUtil.getConnection();
+				PreparedStatement ps = con.prepareStatement(sql);){
+			
+						
+						
+					ps.setInt(1, id);
+					
+					
+					int rows = ps.executeUpdate();
+					
+					return rows > 0;
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+		
+		
+		
 		return false;
 	}
 	
