@@ -16,6 +16,18 @@ public class DBUtil {
 		
 		try {
 			
+			
+			
+			
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			
+			System.out.println("MYSQL driver loaded...");
+			
+			
+			
+			
+			
+			
 			Properties props = new Properties();
 			
 			InputStream input =
@@ -28,6 +40,16 @@ public class DBUtil {
 			url = props.getProperty("db.url");
 			username = props.getProperty("db.username");
 			password = props.getProperty("db.password");
+			
+			
+			
+			
+			System.out.println("URL = "+url);
+			System.out.println("USER = "+username);
+			
+			
+			
+			
 			
 			
 		} catch (Exception e) {
