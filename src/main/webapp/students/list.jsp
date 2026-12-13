@@ -34,6 +34,7 @@
 		<th>Email</th>
 		<th>Course</th>
 		<th>Age</th>
+		<th>Actions</th>
 	</tr>
 	
 	<c:forEach
@@ -47,10 +48,19 @@
 				<td>${student.email}</td>
 				<td>${student.course}</td>
 				<td>${student.age}</td>
+				<td>
+					<a href="${pageContext.request.contextPath}
+					/edit-student?id=${student.id}">
+					</a>
+				</td>
 			</tr>
 	</c:forEach>
 	
 </table>
+
+
+
+
 
 </body>
 </html>
