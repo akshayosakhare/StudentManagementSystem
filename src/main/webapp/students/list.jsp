@@ -51,6 +51,12 @@
 				<td>
 					<a href="${pageContext.request.contextPath}
 					/edit-student?id=${student.id}">
+					Edit
+					</a>
+					|
+					<a href="${pageContext.request.contextPath}
+					/delete-student?id={student.id}">
+					Delete
 					</a>
 				</td>
 			</tr>
