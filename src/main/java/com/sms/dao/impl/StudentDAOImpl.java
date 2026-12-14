@@ -178,7 +178,7 @@ public class StudentDAOImpl implements StudentDAO {
 						"name = ?, "+
 						"email = ?, "+
 						"course = ?, "+
-						"age = ?"+
+						"age = ? "+
 						"WHERE id = ?";
 		
 		try (

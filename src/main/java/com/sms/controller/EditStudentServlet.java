@@ -35,5 +35,37 @@ public class EditStudentServlet extends HttpServlet{
 		
 		
 	}
+	
+	
+	
+	
+	
+	
+	
+	@Override
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+		
+		
+		Student student = new Student();
+		
+		
+		student.setId(Integer.parseInt(request.getParameter("id")));
+		
+		student.setRollNumber(request.getParameter("rollNumber"));
+		
+		student.setName(request.getParameter("name"));
+		
+		student.setEmail(request.getParameter("email"));
+		
+		student.setCourse(request.getParameter("course"));
+		
+		student.setAge(Integer.parseInt(request.getParameter("age")));
+		
+		
+		studentService.updateStudent(student);
+		
+		
+		response.sendRedirect(request.getContextPath()+ "/students");
+	}
 
 }
