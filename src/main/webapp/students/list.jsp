@@ -55,7 +55,7 @@
 					</a>
 					|
 					<a href="${pageContext.request.contextPath}
-					/delete-student?id={student.id}">
+					/delete-student?id=${student.id}">
 					Delete
 					</a>
 				</td>

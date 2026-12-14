@@ -9,7 +9,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.sms.service.StudentService;
 
-@WebServlet("/delete-servlet")
+@WebServlet("/delete-student")
 public class DeleteStudentServlet extends HttpServlet{
 	
 	
