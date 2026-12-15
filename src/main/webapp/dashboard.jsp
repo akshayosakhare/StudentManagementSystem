@@ -39,7 +39,7 @@
 
 <br><br>
 
-<a href="${pageContext.request.contextPath}/logout.jsp">
+<a href="${pageContext.request.contextPath}/logout">
 	Logout
 </a>
 
