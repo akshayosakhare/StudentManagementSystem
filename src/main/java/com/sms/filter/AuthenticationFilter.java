@@ -18,7 +18,7 @@ import javax.servlet.http.HttpSession;
     "/add-student-form",
     "/edit-student",
     "/delete-student",
-   "/dashboard.jsp"
+    "/dashboard"
 })
 public class AuthenticationFilter implements Filter {
 	

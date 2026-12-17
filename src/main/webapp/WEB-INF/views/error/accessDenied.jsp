@@ -18,7 +18,7 @@
 </p>
 
 
-<a href="${pageContext.request.contextPath}/dashboard.jsp">
+<a href="${pageContext.request.contextPath}/dashboard">
 	Back to Dashboard
 </a>
 

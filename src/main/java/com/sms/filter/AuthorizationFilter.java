@@ -38,7 +38,7 @@ public class AuthorizationFilter implements Filter{
 
 		    resp.sendRedirect(
 		            req.getContextPath()
-		            + "/login.jsp"
+		            + "/login-page"
 		    );
 
 		    return;
@@ -49,12 +49,16 @@ public class AuthorizationFilter implements Filter{
 		
 		
 		
-		if(user.getRole().equals("ADMIN")) {
+		if("ADMIN".equals(user.getRole())) {
 			
 			chain.doFilter(request, response);
 			
 		} else {
-			resp.sendRedirect(req.getContextPath() + "/accessDenied.jsp");
+			
+			//return http 403 forbidden
+			resp.setStatus(HttpServletResponse.SC_FORBIDDEN);
+			
+			req.getRequestDispatcher("WEB-INF/views/error/accessDenied.jsp").forward(request,response);
 		}
 		
 		

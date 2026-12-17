@@ -50,7 +50,7 @@ public class LoginServlet extends HttpServlet {
 			request.setAttribute("error", "Invalid username or password");
 			
 			
-			request.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(request, response);
+			request.getRequestDispatcher("/WEB-INF/views/login-page").forward(request, response);
 		}
 	}
 
