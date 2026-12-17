@@ -16,10 +16,9 @@ import com.sms.model.Users;
 @WebFilter(
 			{
 				"/add-student",
+				"/add-student-form",
 				"/edit-student",
-				"/delete-student",
-				"/students/add.jsp",
-				"/students/edit.jsp"
+				"/delete-student"
 				
 			})
 public class AuthorizationFilter implements Filter{

@@ -31,7 +31,7 @@ public class EditStudentServlet extends HttpServlet{
 		
 		
 		
-		request.getRequestDispatcher("/students/edit.jsp").forward(request, response);
+		request.getRequestDispatcher("/WEB-INF/views/students/edit.jsp").forward(request, response);
 		
 		
 	}

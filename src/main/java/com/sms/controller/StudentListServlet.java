@@ -38,15 +38,15 @@ public class StudentListServlet extends HttpServlet {
 		
 		
 		
-		System.out.println(request.getAttribute("students"));
+//		System.out.println(request.getAttribute("students"));
+//		
+//		
+//		jdbc debugging
+//		System.out.println("StudentListServlet executed");
 		
 		
 		
-		System.out.println("StudentListServlet executed");
-		
-		
-		
-		request.getRequestDispatcher("/students/list.jsp").forward(request, response);
+		request.getRequestDispatcher("/WEB-INF/views/students/list.jsp").forward(request, response);
 		
 		
 		

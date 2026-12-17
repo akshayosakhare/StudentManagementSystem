@@ -14,8 +14,8 @@ import javax.servlet.http.HttpSession;
 
 @WebFilter({
     "/students",
-    "/students/*",
     "/add-student",
+    "/add-student-form",
     "/edit-student",
     "/delete-student",
    "/dashboard.jsp"
@@ -48,7 +48,7 @@ public class AuthenticationFilter implements Filter {
 		if(loggedIn) {
 			chain.doFilter(request, response);
 		} else {
-			resp.sendRedirect(req.getContextPath() + "/login.jsp");
+			resp.sendRedirect(req.getContextPath() + "/login-page");
 		}
 		
 	}

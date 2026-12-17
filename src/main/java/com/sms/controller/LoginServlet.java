@@ -36,10 +36,12 @@ public class LoginServlet extends HttpServlet {
 			
 			HttpSession session = request.getSession();
 			
+			request.changeSessionId();
+			
 			session.setAttribute("loggedInUser", user);
 			
 			
-			response.sendRedirect("dashboard.jsp");
+			response.sendRedirect(request.getContextPath() + "/dashboard");
 			
 			
 		} else {
@@ -48,7 +50,7 @@ public class LoginServlet extends HttpServlet {
 			request.setAttribute("error", "Invalid username or password");
 			
 			
-			request.getRequestDispatcher("/login.jsp").forward(request, response);
+			request.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(request, response);
 		}
 	}
 

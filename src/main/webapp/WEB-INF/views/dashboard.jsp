@@ -33,7 +33,7 @@
 
 <br><br>
 
-<a href="${pageContext.request.contextPath}/students/add.jsp">
+<a href="${pageContext.request.contextPath}/add-student-form">
 	Add Students
 </a>
 
