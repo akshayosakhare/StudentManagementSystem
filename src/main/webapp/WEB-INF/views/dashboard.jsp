@@ -10,6 +10,16 @@
 
 <h2>Dashboard</h2>
 
+<p>Application: 
+		${applicationScope.applicationName}
+</p>
+
+<h3>Application Statistics</h3>
+
+<p>Active Sessions:
+		${applicationScope.activeSessions}
+</p>
+
 
 <p>
 	Welcome,

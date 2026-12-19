@@ -1,8 +1,10 @@
 package com.sms.util;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
 import java.util.Properties;
 
 public class DBUtil {
@@ -21,44 +23,78 @@ public class DBUtil {
 			
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			
-			System.out.println("MYSQL driver loaded...");
-			
-			
-			
-			
 			
 			
 			Properties props = new Properties();
 			
-			InputStream input =
+			
+			try(InputStream input =
 					DBUtil.class
-							.getClassLoader()
-							.getResourceAsStream("db.properties");
+					.getClassLoader()
+					.getResourceAsStream("db.properties")) {
+				
+				
+				if(input == null) {
+					throw new IOException("Database configuration file not found");
+				}
+			
+			
 			
 			props.load(input);
 			
-			url = props.getProperty("db.url");
-			username = props.getProperty("db.username");
-			password = props.getProperty("db.password");
+			}
 			
 			
-			
-			
-			System.out.println("URL = "+url);
-			System.out.println("USER = "+username);
+			url = requireProperty(props, "db.url");
+			username = requireProperty(props, "db.username");
+			password = requireProperty(props, "db.password");
 			
 			
 			
 			
 			
 			
-		} catch (Exception e) {
-			e.printStackTrace();
+		} catch (IOException | ClassNotFoundException e) {
+
+
+			throw new ExceptionInInitializerError("Failed to initialize database configuration: "
+					+ e.getClass().getSimpleName());
 		}
 	}
 	
 	
-	public static Connection getConnection() throws Exception {
+	private DBUtil() {
+		//util class shall not be instantiated
+	}
+	
+	
+	
+	
+	
+	
+	private static String requireProperty(Properties props, String key) throws IOException {
+		
+		
+		
+		String value = props.getProperty(key);
+		
+		
+		
+		if(value == null || value.trim().isEmpty()) {
+			
+			
+			throw new IOException("Missing required database configuration: "+key);
+			
+		}
+		
+		return value;
+	}
+	
+	
+	
+	
+	
+	public static Connection getConnection() throws SQLException {
 		
 		return DriverManager.getConnection(
 				url,
