@@ -21,7 +21,7 @@ public class SessionTrackerListener implements HttpSessionListener{
 		
 		int count = counter.incrementAndGet();
 		
-		System.out.println("Session created. Active Sessions : "+ count);
+		System.out.println("[Session created] Count : "+ count);
 		
 		
 	}
@@ -37,7 +37,7 @@ public class SessionTrackerListener implements HttpSessionListener{
 		
 		
 		
-		System.out.println("Session destroyed. Active Sessions : "+ count);
+		System.out.println("[Session destroyed] Count : "+ count);
 	}
 	
 	
@@ -51,9 +51,6 @@ public class SessionTrackerListener implements HttpSessionListener{
 		return(AtomicInteger) context.getAttribute("activeSessions");
 		
 	}
-	
-	
-	
 	
 
 }

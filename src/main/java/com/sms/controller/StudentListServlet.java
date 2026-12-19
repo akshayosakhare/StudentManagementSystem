@@ -46,7 +46,7 @@ public class StudentListServlet extends HttpServlet {
 		
 		
 		
-		request.getRequestDispatcher("/WEB-INF/views/students").forward(request, response);
+		request.getRequestDispatcher("/WEB-INF/views/students/list.jsp").forward(request, response);
 		
 		
 		

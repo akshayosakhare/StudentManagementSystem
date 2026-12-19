@@ -15,11 +15,14 @@ import com.sms.service.AuthService;
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 	
-	private AuthService authService = new AuthService();
+	private final AuthService authService = new AuthService();
 	
 	
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
+		
+		
+		request.setCharacterEncoding("UTF-8");
 		
 		
 		String username = request.getParameter("username");
@@ -27,16 +30,63 @@ public class LoginServlet extends HttpServlet {
 		String password = request.getParameter("password");
 		
 		
+		
+		
+		if(username == null || 
+				username.trim().isEmpty() ||
+				password == null ||
+				password.isEmpty() ) {
+			
+			
+			
+			request.setAttribute("error", "username and password are required");
+			
+			
+			request.getRequestDispatcher("WEB-INF/views/login.jsp").forward(request, response);
+			
+			return;
+			
+		}
+		
+		
+		
+		
+		
+		
 		Users user = authService.authenticate(username, password);
 		
 		
 		
-		if(user != null) {
+		if(user == null) {
 			
 			
-			HttpSession session = request.getSession();
 			
-			request.changeSessionId();
+			request.setAttribute("error", "invalid username or password");
+			
+			
+			request.getRequestDispatcher("WEB-INF/views/login.jsp").forward(request, response);
+			
+			
+			
+			return;
+			
+		}
+			
+			
+			HttpSession session = request.getSession(false);
+			
+			
+			if(session == null) {
+				
+				
+				session = request.getSession(true);
+				
+				
+				
+			} else {
+			
+				request.changeSessionId();
+			}
 			
 			session.setAttribute("loggedInUser", user);
 			
@@ -44,14 +94,7 @@ public class LoginServlet extends HttpServlet {
 			response.sendRedirect(request.getContextPath() + "/dashboard");
 			
 			
-		} else {
-			
-			
-			request.setAttribute("error", "Invalid username or password");
-			
-			
-			request.getRequestDispatcher("/WEB-INF/views/login-page").forward(request, response);
-		}
+		
 	}
 
 }
