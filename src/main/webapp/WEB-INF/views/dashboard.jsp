@@ -21,6 +21,15 @@
 </p>
 
 
+<p>Authenticated Sessions:
+		${applicationScope.authenticatedSessions}
+</p>
+
+
+
+
+
+
 <p>
 	Welcome,
 	${loggedInUser.username}

@@ -1,5 +1,7 @@
 package com.sms.listener;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 import javax.servlet.ServletContext;
 import javax.servlet.ServletContextEvent;
 import javax.servlet.ServletContextListener;
@@ -17,6 +19,12 @@ public class ApplicationListener implements ServletContextListener {
 		
 		
 		context.setAttribute("applicationName", "Student Management System");
+		
+		
+		context.setAttribute("activeSessions", new AtomicInteger(0));
+		
+		
+		context.setAttribute("authenticatedSessions", new AtomicInteger(0));
 		
 		
 		

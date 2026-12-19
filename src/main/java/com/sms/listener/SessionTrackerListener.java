@@ -11,21 +11,15 @@ import javax.servlet.http.HttpSessionListener;
 public class SessionTrackerListener implements HttpSessionListener{
 	
 	
-	private final AtomicInteger activeSessions = new AtomicInteger(0);
-	
 	@Override
 	public void sessionCreated(HttpSessionEvent event) {
 		
 		
-		int count = activeSessions.incrementAndGet();
+		
+		AtomicInteger counter = getCounter(event);
 		
 		
-		ServletContext context = event.getSession().getServletContext();
-		
-		
-		
-		context.setAttribute("activeSessions", activeSessions);
-		
+		int count = counter.incrementAndGet();
 		
 		System.out.println("Session created. Active Sessions : "+ count);
 		
@@ -37,11 +31,29 @@ public class SessionTrackerListener implements HttpSessionListener{
 	@Override
 	public void sessionDestroyed(HttpSessionEvent event) {
 		
-		int count = activeSessions.decrementAndGet();
+		AtomicInteger counter = getCounter(event);
+		
+		int count = counter.decrementAndGet();
 		
 		
 		
 		System.out.println("Session destroyed. Active Sessions : "+ count);
 	}
+	
+	
+	
+	
+	private AtomicInteger getCounter(HttpSessionEvent event) {
+		
+		ServletContext context = event.getSession().getServletContext();
+		
+		
+		return(AtomicInteger) context.getAttribute("activeSessions");
+		
+	}
+	
+	
+	
+	
 
 }
