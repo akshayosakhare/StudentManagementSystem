@@ -20,5 +20,9 @@ public interface StudentDAO {
 	
 	
 	boolean deleteStudent(int id);
+	
+	
+	
+	List<Student> searchStudents(String keyword);
 
 }

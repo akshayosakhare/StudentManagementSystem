@@ -82,5 +82,20 @@ public class StudentService {
 		}
 	}
 	
+	
+	
+	
+	
+	
+	
+	public List<Student> searchStudents(String keyword) {
+		
+		if(keyword == null || keyword.trim().isEmpty()) {
+			return studentDAO.getAllStudents();
+		}
+		
+		return studentDAO.searchStudents(keyword.trim());
+	}
+	
 
 }

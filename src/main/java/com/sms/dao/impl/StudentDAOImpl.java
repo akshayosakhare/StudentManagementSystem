@@ -243,6 +243,75 @@ public class StudentDAOImpl implements StudentDAO {
 		
 		return false;
 	}
+
+
+
+
+
+
+
+
+
+	@Override
+	public List<Student> searchStudents(String keyword) {
+		// TODO Auto-generated method stub
+		
+		List<Student> students = new ArrayList<>();
+		
+		
+		
+		String sql = "select id, roll_number, name, email, course, age "
+						+ " from students "
+						+ " where name like ? or roll_number like ? "
+						+ " order by id ";
+		
+		
+		
+		try (
+				Connection con = DBUtil.getConnection();
+				PreparedStatement ps = con.prepareStatement(sql)) {
+			
+			
+			String pattern = "%" + keyword + "%";
+			
+			
+			ps.setString(1, pattern);
+			ps.setString(2, pattern);
+			
+			
+			try(ResultSet rs = ps.executeQuery()) {
+				
+				
+				while(rs.next()) {
+					
+					Student student = new Student();
+					
+					student.setId(rs.getInt("id"));
+					
+					student.setRollNumber(rs.getString("roll_number"));
+					
+					student.setName(rs.getString("name"));
+					
+					student.setEmail(rs.getString("email"));
+					
+					student.setCourse(rs.getString("course"));
+					
+					student.setAge(rs.getInt("age"));
+					
+					
+					students.add(student);
+				}
+			}
+			
+			
+		} catch (Exception e) {
+			
+			throw new IllegalStateException("unable to search students", e);
+		}
+		
+		
+		return students;
+	}
 	
 
 }

@@ -24,7 +24,23 @@ public class StudentListServlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
-		List<Student> students = studentService.getAllStudents();
+		
+		String keyword = request.getParameter("search");
+		
+		List<Student> students;
+		
+		
+		if(keyword == null || keyword.trim().isEmpty()) {
+			
+			
+			students = studentService.getAllStudents();
+			
+			
+		} else {
+			
+			students = studentService.searchStudents(keyword);
+			
+		}
 		
 		
 //		System.out.println(students);
@@ -35,7 +51,7 @@ public class StudentListServlet extends HttpServlet {
 		
 		
 		
-		
+		request.setAttribute("searchKeyword", keyword == null? "" : keyword.trim());
 		
 		
 //		System.out.println(request.getAttribute("students"));

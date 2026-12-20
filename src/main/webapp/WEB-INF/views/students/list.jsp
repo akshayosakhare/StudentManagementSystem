@@ -13,18 +13,50 @@
 
 
 
-<c:if test="${empty students}">
+
+<form action="${pageContext.request.contextPath}/students" method="get">
+
+
+<label for="search">Search Students:</label>
+
+
+
+
+<input type="text" id="search" name="search" value="${searchKeyword}" placeholder="Enter name or roll number"
+				maxlength="100">
+				
+				
+<button type="submit">
+	Search
+</button>
+
+
+
+<a href="${pageContext.request.contextPath}/students">
+	Clear
+</a>
+
+
+</form>
+
+<br>
+
+
+
+
+
+
+
+
+<c:choose>
+
+<c:when test="${empty students}">
 		<p>No Students Found</p>
-</c:if>
+</c:when>
 
+<c:otherwise>
 
-<c:if test="${not empty students}">
-		table here
-</c:if>
-
-
-
-<table border="1">
+	<table border="1">
 
 
 	<tr>
@@ -49,6 +81,7 @@
 				<td>${student.course}</td>
 				<td>${student.age}</td>
 				<td>
+					<c:if test="${sessionScope.loggedInUser.role eq 'ADMIN'}">
 					<a href="${pageContext.request.contextPath}
 					/edit-student?id=${student.id}">
 					Edit
@@ -58,11 +91,29 @@
 					/delete-student?id=${student.id}">
 					Delete
 					</a>
+					</c:if>
 				</td>
 			</tr>
 	</c:forEach>
 	
-</table>
+	</table>
+	
+</c:otherwise>
+
+
+</c:choose>
+
+
+<br>
+
+
+
+<a href="${pageContext.request.contextPath}/dashboard">
+	Back to Dashboard
+</a>
+
+
+
 
 
 
