@@ -4,6 +4,6 @@ import com.sms.model.Users;
 
 public interface UserDAO {
 	
-	Users login(String username, String password);
+	Users findByUsername(String username);
 
 }

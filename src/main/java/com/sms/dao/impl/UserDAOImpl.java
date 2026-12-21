@@ -12,22 +12,21 @@ import com.sms.util.DBUtil;
 public class UserDAOImpl implements UserDAO{
 
 	@Override
-	public Users login(String username, String password) {
+	public Users findByUsername(String username) {
 		// TODO Auto-generated method stub
 		
 		
-		String sql = "SELECT * FROM users WHERE username = ? AND password = ?";
+		String sql = "SELECT id, username, password, role FROM users WHERE username = ?";
 		
 		
 		try(
 				
 				Connection con = DBUtil.getConnection();
-				PreparedStatement ps = con.prepareStatement(sql);) {
+				PreparedStatement ps = con.prepareStatement(sql)) {
 			
 			
 			
 					ps.setString(1, username);
-					ps.setString(2, password);
 					
 					
 					try( ResultSet rs = ps.executeQuery()) {
@@ -35,30 +34,26 @@ public class UserDAOImpl implements UserDAO{
 						
 						if(rs.next()) {
 							
-							Users users = new Users();
+							Users user = new Users();
 							
 							
-							users.setId(rs.getInt("id"));
+							user.setId(rs.getInt("id"));
 							
-							users.setUsername(rs.getString("username"));
+							user.setUsername(rs.getString("username"));
 							
-							users.setPassword(rs.getString("password"));
+							user.setPassword(rs.getString("password"));
 							
-							users.setRole(rs.getString("role"));
+							user.setRole(rs.getString("role"));
 							
 							
-							return users;
+							return user;
 					}
 						
-					} catch (Exception e) {
-						e.printStackTrace();
 					}
-		} catch (SQLException e1) {
+	
+		} catch (SQLException e) {
 			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		} catch (Exception e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
+			throw new IllegalStateException("unable to retrive user", e);
 		}
 		
 		
