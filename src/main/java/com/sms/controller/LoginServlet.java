@@ -11,6 +11,7 @@ import javax.servlet.http.HttpSession;
 
 import com.sms.model.Users;
 import com.sms.service.AuthService;
+import com.sms.util.CsrfTokenUtil;
 
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
@@ -89,6 +90,17 @@ public class LoginServlet extends HttpServlet {
 			}
 			
 			session.setAttribute("loggedInUser", user);
+			
+			
+			session.setMaxInactiveInterval(30 * 60);
+			
+			
+			
+			
+			session.setAttribute("csrfToken", CsrfTokenUtil.generateToken());
+			
+			
+			
 			
 			
 			response.sendRedirect(request.getContextPath() + "/dashboard");
