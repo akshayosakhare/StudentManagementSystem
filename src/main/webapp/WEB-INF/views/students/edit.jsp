@@ -14,6 +14,10 @@
 <form action="${pageContext.request.contextPath}/edit-student" method="post">
 
 
+
+<input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}">
+
+
 <input type="hidden" name="id" value="${student.id}">
 
 RollNumber:
@@ -48,11 +52,6 @@ Age:
 <button type="submit">
 	Update Student
 </button>
-
-
-
-
-
 
 
 

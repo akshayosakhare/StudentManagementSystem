@@ -84,13 +84,22 @@
 					<c:if test="${sessionScope.loggedInUser.role eq 'ADMIN'}">
 					<a href="${pageContext.request.contextPath}
 					/edit-student?id=${student.id}">
-					Edit
+							Edit
 					</a>
 					|
-					<a href="${pageContext.request.contextPath}
-					/delete-student?id=${student.id}">
-					Delete
-					</a>
+					<form action="${pageContext.request.contextPath}/delete-student" method="post"
+						style="display:inline;">
+						
+						<input type="hidden" name="id" value="${student.id}">
+						
+						<input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}">
+						
+						
+						<button type="submit" onclick="return confirm('Delete this student?');">
+							Delete
+						</button>
+						
+						</form>
 					</c:if>
 				</td>
 			</tr>

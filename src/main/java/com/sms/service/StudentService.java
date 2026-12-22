@@ -59,6 +59,11 @@ public class StudentService {
 	
 	public boolean deleteStudent(int id) {
 		
+		if(id <= 0) {
+			return false;
+		}
+		
+		
 		return studentDAO.deleteStudent(id);
 	}
 	

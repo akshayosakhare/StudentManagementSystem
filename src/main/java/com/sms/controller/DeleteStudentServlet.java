@@ -17,13 +17,58 @@ public class DeleteStudentServlet extends HttpServlet{
 	
 	
 	
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
 		
 		
-		int id = Integer.parseInt(request.getParameter("id"));
+		String idParameter = request.getParameter("id");
 		
 		
-		studentService.deleteStudent(id);
+		int id;
+		
+		
+		try {
+			
+			
+			id = Integer.parseInt(idParameter);
+			
+			
+		} catch (NumberFormatException e) {
+			
+			
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid Student Id");
+			
+			return;
+			
+		}
+		
+		
+		
+		
+		
+		if(id <= 0) {
+			
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST,"Invlaid Student Id");
+			
+			return;
+		}
+		
+		
+		boolean deleted = studentService.deleteStudent(id);
+		
+		
+		
+		if(!deleted) {
+			
+			
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Student not found");
+			
+			return;
+			
+		}
+		
+		
+		
+		
 		
 		
 		response.sendRedirect(request.getContextPath()+ "/students");

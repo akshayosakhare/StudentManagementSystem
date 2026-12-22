@@ -15,6 +15,10 @@
 
 
 
+<input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}">
+
+
+
 <label>Roll Number: </label>
 <input type="text" name="rollNumber">
 
