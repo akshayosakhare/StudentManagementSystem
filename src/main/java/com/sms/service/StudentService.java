@@ -4,7 +4,10 @@ import java.util.List;
 
 import com.sms.dao.StudentDAO;
 import com.sms.dao.impl.StudentDAOImpl;
+import com.sms.exception.StudentValidationException;
 import com.sms.model.Student;
+import com.sms.validation.StudentValidator;
+import com.sms.validation.ValidationResult;
 
 public class StudentService {
 	
@@ -48,6 +51,13 @@ public class StudentService {
 	
 	public boolean updateStudent(Student student) {
 		
+		
+		if(student == null || student.getId() <= 0) {
+			
+			
+			throw new StudentValidationException(java.util.List.of("Invalid Student Id"));
+		}
+		
 		validateStudent(student);
 		
 		return studentDAO.updateStudent(student);
@@ -75,15 +85,12 @@ public class StudentService {
 	private void validateStudent(Student student) {
 		
 		
-		if(student.getName()==null || student.getName().trim().isEmpty()) {
-			
-			throw new IllegalArgumentException("Name cannot be empty");
-		}
+		ValidationResult result = StudentValidator.validate(student);
 		
 		
-		if(student.getAge() < 18) {
+		if(!result.isValid()) {
 			
-			throw new IllegalArgumentException("Student age must be atleast 18");
+			throw new StudentValidationException(result.getErrors());
 		}
 	}
 	
