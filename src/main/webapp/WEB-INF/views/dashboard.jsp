@@ -58,9 +58,14 @@
 
 <br><br>
 
-<a href="${pageContext.request.contextPath}/logout">
-	Logout
-</a>
+<form action="${pageContext.request.contextPath}/logout"
+method="post">
+	<input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}">
+	
+	<button type="submit">
+		Logout
+	</button>
+</form>
 
 
 

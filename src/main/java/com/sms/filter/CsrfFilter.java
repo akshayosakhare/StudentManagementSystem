@@ -18,7 +18,8 @@ import javax.servlet.http.HttpSession;
 		{
 			"/add-student",
 			"/edit-studet",
-			"/delete-student"
+			"/delete-student",
+			"/logout"
 		})
 public class CsrfFilter implements Filter{
 	
