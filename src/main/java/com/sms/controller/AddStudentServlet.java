@@ -11,6 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 import com.sms.exception.StudentValidationException;
 import com.sms.model.Student;
 import com.sms.service.StudentService;
+import com.sms.util.HtmlUtil;
 
 @WebServlet("/add-student")
 public class AddStudentServlet extends HttpServlet {
@@ -47,15 +48,13 @@ public class AddStudentServlet extends HttpServlet {
 			
 			
 			
-			request.setAttribute("formRollNumber", rollNumber);
-			
-			request.setAttribute("formName", name);
-			
-			request.setAttribute("formEmail", email);
-			
-			request.setAttribute("formCourse", course);
-			
-			request.setAttribute("formAge", ageParameter);
+			preserveFormValues(
+					request,
+					rollNumber,
+					name,
+					email,
+					course,
+					ageParameter);
 			
 			
 			request.getRequestDispatcher("WEB-INF/views/students/add.jsp").forward(request, response);
@@ -160,15 +159,15 @@ public class AddStudentServlet extends HttpServlet {
 			String age) {
 		
 		
-		request.setAttribute("formRollNumber", rollNumber);
+		request.setAttribute("formRollNumber", HtmlUtil.escapeHtml(rollNumber));
 		
-		request.setAttribute("formName", name);
+		request.setAttribute("formName", HtmlUtil.escapeHtml(name));
 		
-		request.setAttribute("formEmail", email);
+		request.setAttribute("formEmail", HtmlUtil.escapeHtml(email));
 		
-		request.setAttribute("formCourse", course);
+		request.setAttribute("formCourse", HtmlUtil.escapeHtml(course));
 		
-		request.setAttribute("formAge", age);
+		request.setAttribute("formAge", HtmlUtil.escapeHtml(age));
 	}
 	
 	

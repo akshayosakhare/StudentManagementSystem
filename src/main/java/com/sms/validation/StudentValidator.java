@@ -92,6 +92,10 @@ public class StudentValidator {
 				
 				result.addError("Name must contaion 2 to 100 characters");
 				
+			} else if(!name.trim().matches("^[\\p{L}][\\p{L} '-]*$")) {
+				
+				result.addError("name contains invalid characters");
+				
 			}
 		}
 		
