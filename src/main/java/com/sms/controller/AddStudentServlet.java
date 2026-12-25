@@ -2,11 +2,13 @@ package com.sms.controller;
 
 import java.io.IOException;
 
+import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.sms.exception.StudentValidationException;
 import com.sms.model.Student;
 import com.sms.service.StudentService;
 
@@ -15,7 +17,10 @@ public class AddStudentServlet extends HttpServlet {
 	
 	private StudentService studentService = new StudentService();
 	
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
+		
+		
+		request.setCharacterEncoding("UTF-8");
 		
 		String rollNumber = request.getParameter("rollNumber");
 		
@@ -25,7 +30,42 @@ public class AddStudentServlet extends HttpServlet {
 		
 		String course = request.getParameter("course");
 		
-		int age = Integer.parseInt(request.getParameter("age"));
+		String ageParameter = request.getParameter("age");
+		
+		int age;
+		
+		
+		
+		try {
+			
+			
+			age = Integer.parseInt(ageParameter);
+			
+		} catch(NumberFormatException e) {
+			
+			request.setAttribute("errors", java.util.List.of("age must be a valid whole number"));
+			
+			
+			
+			request.setAttribute("formRollNumber", rollNumber);
+			
+			request.setAttribute("formName", name);
+			
+			request.setAttribute("formEmail", email);
+			
+			request.setAttribute("formCourse", course);
+			
+			request.setAttribute("formAge", ageParameter);
+			
+			
+			request.getRequestDispatcher("WEB-INF/views/students/add.jsp").forward(request, response);
+			
+			return;
+		}
+		
+		
+		
+		
 		
 		
 		Student student = new Student();
@@ -45,13 +85,100 @@ public class AddStudentServlet extends HttpServlet {
 		
 		
 		
-		studentService.addStudent(student);
+		try {
+			
+			
+			boolean added = studentService.addStudent(student);
+			
+			
+			if(added) {
+				
+				response.sendRedirect(request.getContextPath() + "/students");
+			} else {
+				
+				
+				request.setAttribute("errors", java.util.List.of("unable to add student"));
+				
+				
+				
+				preserveFormValues(
+						request,
+						rollNumber,
+						name,
+						email,
+						course,
+						ageParameter);
+				
+				
+				
+				response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+				
+				
+				
+				request.getRequestDispatcher("WEB-INF/views/students/add.jsp").forward(request, response);
+			}
+			
+		} catch (StudentValidationException e) {
+			
+			
+			request.setAttribute("errors", e.getErrors());
+			
+			
+			
+			preserveFormValues(
+					request,
+					rollNumber,
+					name,
+					email,
+					course,
+					ageParameter);
+			
+			
+			response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+			
+			
+			request.getRequestDispatcher("WEB-INF/views/students/add.jsp").forward(request, response);
+			
+		}
 		
 		
 		
-		
-		response.sendRedirect(request.getContextPath() + "/students");
 		
 	}
+	
+	
+	
+	
+	
+	
+	private void preserveFormValues(
+			HttpServletRequest request,
+			String rollNumber,
+			String name,
+			String email,
+			String course,
+			String age) {
+		
+		
+		request.setAttribute("formRollNumber", rollNumber);
+		
+		request.setAttribute("formName", name);
+		
+		request.setAttribute("formEmail", email);
+		
+		request.setAttribute("formCourse", course);
+		
+		request.setAttribute("formAge", age);
+	}
+	
+	
+	
+	
 
 }
+
+
+
+
+
+

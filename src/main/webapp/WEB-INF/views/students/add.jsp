@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -11,6 +12,24 @@
 <h2>Add Student</h2>
 
 
+
+<c:if test="${not empty errors}">
+
+    <div style="color:red;">
+
+        <strong>Please correct the following errors:</strong>
+
+        <ul>
+            <c:forEach var="error" items="${errors}">
+                <li><c:out value="${error}"/></li>
+            </c:forEach>
+        </ul>
+
+    </div>
+
+</c:if>
+
+
 <form action="${pageContext.request.contextPath}/add-student" method="post">
 
 
@@ -20,32 +39,32 @@
 
 
 <label>Roll Number: </label>
-<input type="text" name="rollNumber">
+<input type="text" name="rollNumber" value="<c:out value='${formRollNumber}'/>" maxlength="20">
 
 
 <br><br>
 
 <label>Name: </label>
-<input type="text" name="name">
+<input type="text" name="name" value="<c:out value='${formName}'/>" maxlength="100">
 
 
 <br><br>
 
 
 <label>Email: </label>
-<input type="email" name="email">
+<input type="text" name="email" value="<c:out value='${formEmail}'/>" maxlength="254">
 
 
 <br><br>
 
 
 <label>Course: </label>
-<input type="text" name="course">
+<input type="text" name="course" value="<c:out value='${formCourse}'/>" maxlength="100">
 
 <br><br>
 
 <label>Age: </label>
-<input type="number" name="age">
+<input type="text" name="age" value="<c:out value='${formAge}'/>">
 
 <br><br>
 
