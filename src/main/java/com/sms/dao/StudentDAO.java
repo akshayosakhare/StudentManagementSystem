@@ -7,7 +7,7 @@ import com.sms.model.Student;
 public interface StudentDAO {
 	
 	
-	boolean insertStudent(Student student);
+	boolean addStudent(Student student);
 	
 	
 	List<Student> getAllStudents();

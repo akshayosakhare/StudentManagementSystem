@@ -8,6 +8,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.sms.exception.DuplicateStudentException;
 import com.sms.exception.StudentValidationException;
 import com.sms.model.Student;
 import com.sms.service.StudentService;
@@ -138,6 +139,24 @@ public class AddStudentServlet extends HttpServlet {
 			
 			request.getRequestDispatcher("WEB-INF/views/students/add.jsp").forward(request, response);
 			
+		} catch(DuplicateStudentException e) {
+			
+			request.setAttribute("errors", java.util.List.of(e.getMessage()));
+			
+			
+			preserveFormValues(
+					request,
+					rollNumber,
+					name,
+					email,
+					course,
+					ageParameter);
+			
+			
+			response.setStatus(HttpServletResponse.SC_CONFLICT);
+			
+			
+			request.getRequestDispatcher("WEB-INF/views/students/add.jsp").forward(request, response);
 		}
 		
 		

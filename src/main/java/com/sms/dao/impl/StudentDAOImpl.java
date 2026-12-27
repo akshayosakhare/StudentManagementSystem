@@ -3,17 +3,20 @@ package com.sms.dao.impl;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 import com.sms.dao.StudentDAO;
+import com.sms.exception.DataAccessException;
+import com.sms.exception.DuplicateStudentException;
 import com.sms.model.Student;
 import com.sms.util.DBUtil;
 
 public class StudentDAOImpl implements StudentDAO {
 
 	@Override
-	public boolean insertStudent(Student student) {
+	public boolean addStudent(Student student) {
 		// TODO Auto-generated method stub
 		
 		String sql = "INSERT INTO students "+
@@ -44,11 +47,17 @@ public class StudentDAOImpl implements StudentDAO {
 					int rows = ps.executeUpdate();
 					
 					return rows > 0;
-		} catch (Exception e) {
-			e.printStackTrace();
+		} catch (SQLException e) {
+
+
+			
+			if("23000".equals(e.getSQLState()) && e.getErrorCode() == 1062) {
+				
+				throw new DuplicateStudentException();
+			}
+			
+			throw new DataAccessException("unable to insert student", e);
 		}
-		
-		return false;
 	}
 	
 	
@@ -204,12 +213,16 @@ public class StudentDAOImpl implements StudentDAO {
 					
 					
 					
-		} catch (Exception e) {
-			e.printStackTrace();
+		} catch (SQLException e) {
+			
+			
+			if("23000".equals(e.getSQLState()) && e.getErrorCode() == 1062) {
+				
+				throw new DuplicateStudentException();
+			}
+			
+			throw new DataAccessException("unable to update student", e);
 		}
-		
-		
-		return false;
 	}
 
 	

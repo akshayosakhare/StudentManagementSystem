@@ -20,7 +20,7 @@ public class StudentService {
 		
 		validateStudent(student);
 		
-		return studentDAO.insertStudent(student);
+		return studentDAO.addStudent(student);
 	}
 	
 	
