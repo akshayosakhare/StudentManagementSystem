@@ -35,7 +35,25 @@
 
 
 
-
+<c:choose>
+	<c:when test="${not empty errors}">
+			<c:set var="displayId" value="${formId}"/>
+			<c:set var="displayRollNumber" value="${formRollNumber}"/>
+			<c:set var="displayName" value="${formName}"/>
+			<c:set var="displayEmail" value="${formEmail}"/>
+			<c:set var="displayCourse" value="${formCourse}"/>
+			<c:set var="displayAge" value="${fromAge}"/>
+	</c:when>
+	
+	<c:otherwise>
+			<c:set var="displayId" value="${student.id}"/>
+			<c:set var="displayRollNumber" value="${student.rollNumber}"/>
+			<c:set var="displayName" value="${student.name}"/>
+			<c:set var="displayEmail" value="${student.email}"/>
+			<c:set var="displayCourse" value="${student.course}"/>
+			<c:set var="displayAge" value="${student.age}"/>
+	</c:otherwise>
+</c:choose>
 
 
 
@@ -63,27 +81,27 @@
 <input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}">
 
 
-<input type="hidden" name="id" value="${student.id}">
+<input type="hidden" name="id" value="${displayId}">
 
 RollNumber:
-<input type="text" name="rollNumber" value="${student.rollNumber}">
+<input type="text" name="rollNumber" value="${displayRollNumber}" maxlength="20">
 
 <br><br>
 
 Name:
-<input type="text" name="name" value="${student.name}">
+<input type="text" name="name" value="${displayName}" maxlength="100">
 
 <br><br>
 
 
 Email: 
-<input type="email" name="email" value="${student.email}">
+<input type="text" name="email" value="${displayEmail}" maxlength="254">
 
 <br><br>
 
 
 Course:
-<input type="text" name="course" value="${student.course}">
+<input type="text" name="course" value="${displayCourse}" maxlength="100">
 
 <br><br>
 
@@ -97,8 +115,6 @@ Age:
 <button type="submit">
 	Update Student
 </button>
-
-
 
 
 
