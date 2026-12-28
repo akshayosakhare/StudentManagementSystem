@@ -8,12 +8,12 @@
 </head>
 <body>
 
-<h2>Access Denied</h2>
+<h2>403 - Access Denied</h2>
 
 
 
 <p>
-	You are not authorized to access
+	You are not authorized/do not have permission to access
 	this resource.
 </p>
 

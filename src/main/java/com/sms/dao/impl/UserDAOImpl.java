@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import com.sms.dao.UserDAO;
+import com.sms.exception.DataAccessException;
 import com.sms.model.Users;
 import com.sms.util.DBUtil;
 
@@ -53,7 +54,7 @@ public class UserDAOImpl implements UserDAO{
 	
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
-			throw new IllegalStateException("unable to retrive user", e);
+			throw new DataAccessException("unable to retrive user", e);
 		}
 		
 		

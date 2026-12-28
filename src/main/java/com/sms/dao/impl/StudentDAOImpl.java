@@ -107,8 +107,8 @@ public class StudentDAOImpl implements StudentDAO {
 						
 						students.add(student);
 					}
-		} catch (Exception e) {
-			e.printStackTrace();
+		} catch (SQLException e) {
+			throw new DataAccessException("unable to retrive students", e);
 		}
 		
 		return students;
@@ -159,12 +159,10 @@ public class StudentDAOImpl implements StudentDAO {
 						
 						return student;
 					}
-				} catch (Exception e) {
-					e.printStackTrace();
 				}
 				
-		} catch (Exception e) {
-			e.printStackTrace();
+		} catch (SQLException e) {
+			throw new DataAccessException("unable to retrive student", e);
 		}
 		
 		return null;
@@ -248,13 +246,9 @@ public class StudentDAOImpl implements StudentDAO {
 					int rows = ps.executeUpdate();
 					
 					return rows > 0;
-		} catch(Exception e) {
-			e.printStackTrace();
+		} catch(SQLException e) {
+			throw new DataAccessException("unable to delete student", e);
 		}
-		
-		
-		
-		return false;
 	}
 
 
@@ -317,9 +311,9 @@ public class StudentDAOImpl implements StudentDAO {
 			}
 			
 			
-		} catch (Exception e) {
+		} catch (SQLException e) {
 			
-			throw new IllegalStateException("unable to search students", e);
+			throw new DataAccessException("unable to search students", e);
 		}
 		
 		
