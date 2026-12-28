@@ -92,7 +92,7 @@ public class LoginServlet extends HttpServlet {
 			session.setAttribute("loggedInUser", user);
 			
 			
-			session.setMaxInactiveInterval(30 * 60);
+			//session.setMaxInactiveInterval(30 * 60);
 			
 			
 			

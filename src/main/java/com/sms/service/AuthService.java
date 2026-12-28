@@ -5,11 +5,15 @@ import java.util.Arrays;
 import com.sms.dao.UserDAO;
 import com.sms.dao.impl.UserDAOImpl;
 import com.sms.model.Users;
+import com.sms.security.LoginAttemptTracker;
 import com.sms.util.PasswordUtil;
 
 public class AuthService {
 	
 	private final UserDAO userDAO = new UserDAOImpl();
+	
+	
+	private static final LoginAttemptTracker attemptTracker = new LoginAttemptTracker();
 	
 	
 	
@@ -25,11 +29,20 @@ public class AuthService {
 		}
 		
 		
-		Users user = userDAO.findByUsername(username.trim());
+		String normalizedUsername = username.trim();
+		
+		if(attemptTracker.isLocked(normalizedUsername)) {
+			return null;
+		}
+		
+		
+		Users user = userDAO.findByUsername(normalizedUsername);
 		
 		
 		
 		if(user == null) {
+			attemptTracker.recordFailure(normalizedUsername);
+			
 			return null;
 		}
 		
@@ -56,13 +69,16 @@ public class AuthService {
 		
 		
 		if(!validPassword) {
+			
+			attemptTracker.recordFailure(normalizedUsername);
+			
 			return null;
 		}
 		
 		
 		
 		
-		
+		attemptTracker.recordSuccess(normalizedUsername);
 		
 		
 		
