@@ -43,8 +43,6 @@ out/
 # ==========================================
 .metadata/
 .settings/
-.classpath
-.project
 *.launch
 Servers/
 tmp/

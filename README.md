@@ -1,67 +1,127 @@
-# Student Management System (J2EE MVC)
+# Student Management System (Java Servlet/JSP MVC)
 
-A full-stack web application built using pure Java EE (Servlets, JSP, JDBC) following the strict MVC (Model-View-Controller) design pattern.
+A server-rendered Java web application built as a hands-on MVC capstone **without Spring or Maven**. It uses Servlets, JSP/JSTL, JDBC, MySQL, and Apache Tomcat 9 to demonstrate how HTTP requests, sessions, filters, listeners, validation, and persistence work together.
 
-**Why I built this:** I built this project using raw Java EE to demonstrate my understanding of how web containers, request dispatching, session management, and manual JDBC connections work under the hood before abstracting them away with Spring Boot.
+**Why I built this:** To show my understanding of the mechanics of Java web applications prior to Spring MVC and Spring Boot. The project was developed incrementally, with independent component tests and browser-based regression testing.
 
----
+## Technology stack
 
-## 🛠 Tech Stack
-* **Backend:** Java 21, Java EE (Servlets, JSP, JSTL 1.2)
-* **Database:** MySQL 8.0, JDBC
-* **Server:** Apache Tomcat 9.0.121
-* **Build Tool:** Eclipse Dynamic Web Project (Standard `WEB-INF/lib` dependency management)
+- Java 21 (development runtime); `javax.servlet` / Servlet 4.0
+- JSP, Expression Language (EL), JSTL 1.2
+- JDBC with MySQL 8.x
+- Apache Tomcat 9 (developed/tested with 9.0.121)
+- Eclipse **Dynamic Web Project**; manual library management (not Maven)
+- HTML and basic CSS
 
----
+## Features
 
-## 🏗 Architecture & Request Flow
-This application separates concerns strictly into layers:
+- Authentication with PBKDF2-HMAC-SHA256 salted password hashes
+- ADMIN and TEACHER roles: ADMIN manages students; TEACHER views and searches
+- Add, list, edit, delete, and search students (name or roll number)
+- Server-side validation, form-value preservation, and duplicate roll-number handling
+- PreparedStatement-based DAO operations and explicit database exception translation
+- Session management, session ID rotation on login, POST logout, and session listeners
+- Authentication, authorization, CSRF, and UTF-8 encoding filters
+- CSRF tokens on modifying forms; POST-only deletion
+- Temporary in-memory login-attempt throttling
+- Custom error pages for HTTP 400, 403, 404, and 500; duplicate input conflict uses HTTP 409
+- Escaped JSP output and literal SQL LIKE search handling
 
-1. **View (JSP/HTML/CSS):** Renders dynamic data using JSTL and Expression Language (EL) without Java scriptlets.
-2. **Controller (Servlets):** Intercepts HTTP requests (`GET`/`POST`), validates input, and delegates work.
-3. **Service Layer:** Handles core business logic and transaction boundaries.
-4. **DAO Layer (JDBC):** Executes parameterized SQL queries (`PreparedStatement`) to prevent SQL injection.
+## Architecture
 
----
+```text
+Browser -> Filters -> Servlet Controllers -> Services -> DAOs -> MySQL
+                                   |                   
+                                   -> request attributes -> JSP views (WEB-INF)
+```
 
-## ✨ Key Features
-- [x] User Authentication & Role-Based Access Control (`HttpSession` & `Filter`)
-- [ ] Full CRUD operations for Students
-- [ ] Server-side input validation and custom error handling (`web.xml`)
+- **Model:** `Student`, `Users`
+- **Controller:** Servlets for login/logout, dashboard, student list/search, add/edit/delete
+- **Service:** `StudentService`, `AuthService` coordinate application rules
+- **DAO:** `StudentDAO` / `UserDAO` and JDBC implementations
+- **Validation:** `StudentValidator`, `ValidationResult`, validation exceptions
+- **Security:** `PasswordUtil`, `CsrfTokenUtil`, `LoginAttemptTracker`, filters
+- **Listeners:** application, session tracking, and authenticated-session tracking
+- **Views:** JSP pages under `WEB-INF/views` with JSTL and EL
+- **Configuration:** `WEB-INF/web.xml` for filters, sessions, and error mappings
 
----
+## Roles
 
-## 🚀 Local Setup Instructions
+| Operation | ADMIN | TEACHER |
+|---|---|---|
+| View/search students | Yes | Yes |
+| Add/edit/delete students | Yes | No |
+
+Authorization is enforced on the server, not merely by hiding UI controls.
+
+## Local setup (Eclipse Dynamic Web Project)
 
 ### Prerequisites
-* JDK 21
-* Apache Tomcat 9.0.121
-* MySQL 8.0+
 
-### 1. Database Setup
-Run the included SQL script to create the database and tables:
-```sql
-source database/schema.sql;
-```
-Update your database credentials in `src/main/resources/db.properties` *(or `DBConnection.java`)*.
+1. JDK 21 and Eclipse with Enterprise Java/Web tooling.
+2. Apache Tomcat **9**, configured as an Eclipse runtime.
+3. MySQL 8.x and MySQL Workbench or another SQL client.
+4. Required third-party JARs (download separately; **JAR files are not committed**):
+   - **MySQL Connector/J** (8.x-compatible driver containing `com.mysql.cj.jdbc.Driver`). [Official download](https://dev.mysql.com/downloads/connector/j/)
+   - **JSTL 1.2 implementation**, with the corresponding API/specification JAR if using the Apache Standard Taglibs distribution. For Apache Taglibs Standard 1.2.5, `taglibs-standard-spec-1.2.5.jar` and `taglibs-standard-impl-1.2.5.jar` provide the standard tag libraries used here. [Apache distribution notes](https://archive.apache.org/dist/tomcat/taglibs/taglibs-standard-1.2.5/README_bin.txt)
 
-### 2. Build & Deploy
-1. Clone the repository:
-   ```bash
-   git clone https://github.com
-   ```
-2. Open Eclipse and import the project via **File -> Import -> Existing Projects into Workspace**.
-3. Ensure `mysql-connector-j` and `jstl-1.2.jar` are present in `src/main/webapp/WEB-INF/lib`.
-4. Run the project on your configured **Apache Tomcat 9** server.
-5. Access the app at `http://localhost:8080/StudentManagementSystem`.
+Use one consistent JSTL implementation rather than mixing multiple implementations. Additional libraries are only necessary if you use their associated optional features. **Do not bundle a separate Servlet API JAR in `WEB-INF/lib`**; Tomcat provides the Servlet/JSP APIs.
 
----
+### 1. Import the project
 
-## 📸 Screenshots
-*(Screenshots of Login, Dashboard, and Student CRUD views will be added upon UI completion)*
+Clone this repository, then in Eclipse choose **File > Import > Existing Projects into Workspace**. Confirm the project is configured as a Dynamic Web Project targeting Tomcat 9. If Eclipse shows missing libraries, reattach the JARs listed above.
 
----
+### 2. Configure dependencies
 
-## 💡 Key Takeaways (Java EE vs. Spring Boot)
-* **Manual Wiring vs. IoC:** Managing DAO and Service instances manually inside Servlets highlighted why Spring's Dependency Injection is essential for large applications.
-* **Front Controller Pattern:** Mapping multiple URLs to individual Servlets demonstrated the exact routing problem Spring's `DispatcherServlet` solves.
+Place the third-party JARs in `src/main/webapp/WEB-INF/lib` if that is the project's configured web content location, and verify they are included in the project's **Java Build Path** and **Deployment Assembly**. Since `*.jar` is ignored by Git, anyone cloning the repository must supply them locally. The deployed WAR must include these runtime libraries under `WEB-INF/lib`.
+
+### 3. Create the database
+
+Execute `database/schema.sql` against your local MySQL instance. It creates `sms_db` and the `users` and `students` tables. This schema is intended for **fresh installations**, not as a migration for an existing populated database.
+
+**No real users or student records are included.** Create local demo ADMIN/TEACHER accounts with password hashes produced by `PasswordUtil.hashPassword(...)`; plaintext passwords in the `users.password` column will **not** authenticate. Account provisioning is a manual setup step in this learning project; there is no public self-registration flow. Never publish real passwords or password hashes from a live database.
+
+### 4. Configure database connection
+
+Copy `src/main/resources/db.properties.example` to `src/main/resources/db.properties` (adjust the example path if your repository uses a different location). Fill in the JDBC URL, username, and password using the **exact property keys expected by `DBUtil`**. Keep `db.properties` local and ignored by Git.
+
+The JDBC driver must be available at runtime. The application uses `com.mysql.cj.jdbc.Driver`.
+
+### 5. Run
+
+1. Start MySQL.
+2. In Eclipse, run the project on the configured **Tomcat 9** server.
+3. Open `http://localhost:8080/StudentManagementSystem/login-page` (adjust the context path if changed).
+4. Log in with the demo accounts you initialized locally.
+
+### 6. Export a WAR
+
+Use **Eclipse > Export > WAR file**. Verify that the archive includes compiled classes in `WEB-INF/classes`, JSPs and `web.xml`, and third-party runtime libraries in `WEB-INF/lib`.
+
+**Do not publish a WAR containing real `db.properties` credentials.** A Git-ignored resource can still be copied into a WAR during export. Inspect the archive and use a safe externalized/sanitized configuration for distribution. Deployment on another Tomcat installation requires database configuration and account provisioning.
+
+## Verification checklist
+
+- ADMIN login/logout and TEACHER login/logout
+- Student list, literal name/roll-number search, empty search, and long-search rejection
+- ADMIN add, edit, delete; TEACHER denied modification
+- Duplicate roll number displays conflict feedback; invalid input preserves form values
+- Missing/invalid CSRF token rejects modifying requests
+- GET requests cannot delete students or log out
+- Session expiration and independent browser sessions
+- HTTP 400/403/404/500 custom pages; database failure is not mistaken for an empty list
+
+## Security and limitations
+
+This is an educational, locally tested application, **not a production security certification**. It includes PBKDF2 password verification, CSRF protection for authenticated modifying forms, role checks, parameterized SQL, validation, and output escaping. In-memory login throttling resets on server restart and is not distributed. A production deployment also needs HTTPS with Secure/SameSite cookie configuration, login-CSRF review, stronger monitoring, account provisioning/recovery, and deployment-specific secret management. Do not expose the development database to the public internet.
+
+## Screenshots
+
+Screenshots of the login page, dashboard, student list, and Add/Edit forms can be added here using **synthetic demonstration data**.
+
+## Key takeaways
+
+- **Manual wiring vs. dependency injection:** Building DAO and service dependencies directly clarified the motivation for IoC containers.
+- **Servlet routing vs. a front controller:** Mapping endpoints individually clarified what frameworks such as Spring MVC's `DispatcherServlet` centralize.
+- **Separation of concerns:** Replacing plaintext authentication with password-hash verification did not require redesigning JSPs or student CRUD.
+- **Defense in depth:** Filters, session controls, validation, parameterized SQL, and output encoding protect different boundaries.
