@@ -2,7 +2,7 @@
 
 A server-rendered Java web application built as a hands-on MVC capstone **without Spring or Maven**. It uses Servlets, JSP/JSTL, JDBC, MySQL, and Apache Tomcat 9 to demonstrate how HTTP requests, sessions, filters, listeners, validation, and persistence work together.
 
-**Why I built this:** To show my understanding of the mechanics of Java web applications prior to Spring MVC and Spring Boot. The project was developed incrementally, with independent component tests and browser-based regression testing.
+**Why I built this:** To show my understanding of the mechanics of Java web applications which builds into my knowledge of Spring MVC and Spring Boot. The project was developed incrementally, with independent component tests and browser-based regression testing.
 
 ## Technology stack
 
