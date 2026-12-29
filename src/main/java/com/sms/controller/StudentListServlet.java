@@ -60,8 +60,7 @@ public class StudentListServlet extends HttpServlet {
 		}
 		
 		
-//		System.out.println(students);
-//		System.out.println(students.size());
+
 		
 		
 		request.setAttribute("students", students);
@@ -71,11 +70,6 @@ public class StudentListServlet extends HttpServlet {
 		request.setAttribute("searchKeyword", keyword == null? "" : keyword);
 		
 		
-//		System.out.println(request.getAttribute("students"));
-//		
-//		
-//		jdbc debugging
-//		System.out.println("StudentListServlet executed");
 		
 		
 		

@@ -10,7 +10,7 @@ public class AuthTest {
 		
 		
 		AuthService service = new AuthService();
-		
+		//use your password here
 		Users user = service.authenticate("admin", "admin123");
 		
 		if(user != null) {

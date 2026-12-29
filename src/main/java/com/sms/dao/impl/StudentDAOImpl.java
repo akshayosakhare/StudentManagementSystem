@@ -17,7 +17,7 @@ public class StudentDAOImpl implements StudentDAO {
 
 	@Override
 	public boolean addStudent(Student student) {
-		// TODO Auto-generated method stub
+	
 		
 		String sql = "INSERT INTO students "+
 						"(roll_number,name,email,course,age) "+
@@ -70,7 +70,7 @@ public class StudentDAOImpl implements StudentDAO {
 
 	@Override
 	public List<Student> getAllStudents() {
-		// TODO Auto-generated method stub
+	
 		
 		
 		List<Student> students = new ArrayList<>();
@@ -124,7 +124,7 @@ public class StudentDAOImpl implements StudentDAO {
 
 	@Override
 	public Student getStudentById(int id) {
-		// TODO Auto-generated method stub
+	
 		
 		
 		String sql = "SELECT * FROM students WHERE id = ?";
@@ -177,7 +177,7 @@ public class StudentDAOImpl implements StudentDAO {
 
 	@Override
 	public boolean updateStudent(Student student) {
-		// TODO Auto-generated method stub
+	
 		
 		String sql =
 				"UPDATE students "+
@@ -229,7 +229,7 @@ public class StudentDAOImpl implements StudentDAO {
 	
 	@Override
 	public boolean deleteStudent(int id) {
-		// TODO Auto-generated method stub
+	
 		
 		String sql = "DELETE FROM students WHERE id = ?";
 		
@@ -261,16 +261,17 @@ public class StudentDAOImpl implements StudentDAO {
 
 	@Override
 	public List<Student> searchStudents(String keyword) {
-		// TODO Auto-generated method stub
+	
 		
 		List<Student> students = new ArrayList<>();
 		
 		
 		
-		String sql = "select id, roll_number, name, email, course, age "
-						+ " from students "
-						+ " where name like ? or roll_number like ? "
-						+ " order by id ";
+		String sql = "SELECT id, roll_number, name, email, course, age "
+						+ " FROM students "
+						+ " WHERE name LIKE ? ESCAPE '!' "
+						+ " OR roll_number LIKE ? ESCAPE '!' "
+						+ " ORDER BY id ";
 		
 		
 		
@@ -279,7 +280,13 @@ public class StudentDAOImpl implements StudentDAO {
 				PreparedStatement ps = con.prepareStatement(sql)) {
 			
 			
-			String pattern = "%" + keyword + "%";
+			String escapedKeyword = keyword
+					.replace("!", "!!")
+					.replace("%", "!%")
+					.replace("_", "!_");
+			
+			
+			String pattern = "%" + escapedKeyword + "%";
 			
 			
 			ps.setString(1, pattern);

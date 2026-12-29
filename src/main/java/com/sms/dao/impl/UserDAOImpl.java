@@ -14,7 +14,7 @@ public class UserDAOImpl implements UserDAO{
 
 	@Override
 	public Users findByUsername(String username) {
-		// TODO Auto-generated method stub
+	
 		
 		
 		String sql = "SELECT id, username, password, role FROM users WHERE username = ?";
@@ -53,7 +53,7 @@ public class UserDAOImpl implements UserDAO{
 					}
 	
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
+		
 			throw new DataAccessException("unable to retrive user", e);
 		}
 		
