@@ -13,7 +13,6 @@ import com.sms.exception.DuplicateStudentException;
 import com.sms.exception.StudentValidationException;
 import com.sms.model.Student;
 import com.sms.service.StudentService;
-import com.sms.util.HtmlUtil;
 
 @WebServlet("/edit-student")
 public class EditStudentServlet extends HttpServlet{
@@ -272,15 +271,15 @@ public class EditStudentServlet extends HttpServlet{
 		
 		request.setAttribute("formId", id);
 		
-		request.setAttribute("formRollNumber", HtmlUtil.escapeHtml(rollNumber));
+		request.setAttribute("formRollNumber", rollNumber);
 		
-		request.setAttribute("formName", HtmlUtil.escapeHtml(name));
+		request.setAttribute("formName", name);
 		
-		request.setAttribute("formEmail", HtmlUtil.escapeHtml(email));
+		request.setAttribute("formEmail", email);
 		
-		request.setAttribute("formCourse", HtmlUtil.escapeHtml(course));
+		request.setAttribute("formCourse", course);
 		
-		request.setAttribute("formAge", HtmlUtil.escapeHtml(age));
+		request.setAttribute("formAge", age);
 	}
 
 }

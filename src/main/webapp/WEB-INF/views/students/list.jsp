@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -22,7 +23,7 @@
 
 
 
-<input type="text" id="search" name="search" value="${searchKeyword}" placeholder="Enter name or roll number"
+<input type="text" id="search" name="search" value="${fn:escapeXml(searchKeyword)}" placeholder="Enter name or roll number"
 				maxlength="100">
 				
 				
@@ -74,12 +75,12 @@
 			var="student">
 			
 			<tr>
-				<td>${student.id}</td>
-				<td>${student.rollNumber}</td>
-				<td>${student.name}</td>
-				<td>${student.email}</td>
-				<td>${student.course}</td>
-				<td>${student.age}</td>
+				<td><c:out value="${student.id}"/></td>
+				<td><c:out value="${student.rollNumber}"/></td>
+				<td><c:out value="${student.name}"/></td>
+				<td><c:out value="${student.email}"/></td>
+				<td><c:out value="${student.course}"/></td>
+				<td><c:out value="${student.age}"/></td>
 				<td>
 					<c:if test="${sessionScope.loggedInUser.role eq 'ADMIN'}">
 					<a href="${pageContext.request.contextPath}

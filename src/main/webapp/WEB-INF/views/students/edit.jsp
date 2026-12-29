@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -84,30 +85,30 @@
 <input type="hidden" name="id" value="${displayId}">
 
 RollNumber:
-<input type="text" name="rollNumber" value="${displayRollNumber}" maxlength="20">
+<input type="text" name="rollNumber" value="${fn:escapeXml(displayRollNumber)}" maxlength="20">
 
 <br><br>
 
 Name:
-<input type="text" name="name" value="${displayName}" maxlength="100">
+<input type="text" name="name" value="${fn:escapeXml(displayName)}" maxlength="100">
 
 <br><br>
 
 
 Email: 
-<input type="text" name="email" value="${displayEmail}" maxlength="254">
+<input type="text" name="email" value="${fn:escapeXml(displayEmail)}" maxlength="254">
 
 <br><br>
 
 
 Course:
-<input type="text" name="course" value="${displayCourse}" maxlength="100">
+<input type="text" name="course" value="${fn:escapeXml(displayCourse)}" maxlength="100">
 
 <br><br>
 
 
 Age:
-<input type="number" name="age" value="${student.age}">
+<input type="number" name="age" value="${fn:escapeXml(student.age)}">
 
 <br><br>
 
