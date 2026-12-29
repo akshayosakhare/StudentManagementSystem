@@ -115,9 +115,6 @@ Use **Eclipse > Export > WAR file**. Verify that the archive includes compiled c
 
 This is an educational, locally tested application, **not a production security certification**. It includes PBKDF2 password verification, CSRF protection for authenticated modifying forms, role checks, parameterized SQL, validation, and output escaping. In-memory login throttling resets on server restart and is not distributed. A production deployment also needs HTTPS with Secure/SameSite cookie configuration, login-CSRF review, stronger monitoring, account provisioning/recovery, and deployment-specific secret management. Do not expose the development database to the public internet.
 
-## Screenshots
-
-Screenshots of the login page, dashboard, student list, and Add/Edit forms can be added here using **synthetic demonstration data**.
 
 ## Key takeaways
 
