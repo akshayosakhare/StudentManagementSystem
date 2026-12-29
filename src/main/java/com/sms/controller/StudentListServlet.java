@@ -27,6 +27,23 @@ public class StudentListServlet extends HttpServlet {
 		
 		String keyword = request.getParameter("search");
 		
+		
+		if(keyword != null) {
+			
+			keyword = keyword.trim();
+			
+			System.out.println("search keyword length: "+ keyword.length());
+			
+			if(keyword.length() > 100) {
+				
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "search keyword is too long");
+			return;
+			}
+			
+		}
+		
+		
+		
 		List<Student> students;
 		
 		
@@ -51,7 +68,7 @@ public class StudentListServlet extends HttpServlet {
 		
 		
 		
-		request.setAttribute("searchKeyword", keyword == null? "" : keyword.trim());
+		request.setAttribute("searchKeyword", keyword == null? "" : keyword);
 		
 		
 //		System.out.println(request.getAttribute("students"));

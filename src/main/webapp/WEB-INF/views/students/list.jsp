@@ -47,8 +47,6 @@
 
 
 
-
-
 <c:choose>
 
 <c:when test="${empty students}">
@@ -56,6 +54,7 @@
 </c:when>
 
 <c:otherwise>
+
 
 	<table border="1">
 
@@ -74,6 +73,7 @@
 			items="${students}"
 			var="student">
 			
+
 			<tr>
 				<td><c:out value="${student.id}"/></td>
 				<td><c:out value="${student.rollNumber}"/></td>
