@@ -87,6 +87,65 @@ Copy `src/main/resources/db.properties.example` to `src/main/resources/db.proper
 
 The JDBC driver must be available at runtime. The application uses `com.mysql.cj.jdbc.Driver`.
 
+### 4.5 Initial User Account Setup
+
+The database schema intentionally does not include predefined user credentials.
+
+To create the first administrator or teacher account:
+
+Step 1: Locate your JDBC JAR
+
+Find the actual MySQL Connector/J JAR on your computer.
+
+For example:
+
+D:\JavaLibraries\mysql-connector-j-8.x.x.jar
+
+Use your real filename and location.
+
+
+Ensure MySQL is running.
+
+Step 2: Locate your compiled classes
+
+In Eclipse:
+
+Right-click StudentManagementSystem → Properties → Java Build Path → Source
+
+Look for the default output folder.
+
+It might be:
+
+StudentManagementSystem/build/classes
+
+or another directory.
+
+Use the actual location.
+
+Run with the complete classpath
+
+Open Command Prompt in your project directory.
+
+Use:
+
+java -cp "build\classes;src\main\resources;D:\JavaLibraries\mysql-connector-j-8.x.x.jar" com.sms.setup.UserSetup
+
+Replace the example build path, db.properties location(assuming its src\main\resources else use actual location) and JAR path with your actual one and actual jar filename.
+
+Run com.sms.setup.UserSetup from a terminal.
+Enter a username, password, and role.
+Start the web application.
+Log in using the newly created credentials.
+
+Supported roles(use caps only):
+
+ADMIN: Can manage student records.
+TEACHER: Can view and search student records.
+
+Passwords are hashed using the application's PBKDF2 utility before database insertion.
+
+The setup utility is intended for trusted local administrators and must not be exposed as a public web endpoint.
+
 ### 5. Run
 
 1. Start MySQL.
